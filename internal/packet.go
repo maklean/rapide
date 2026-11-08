@@ -9,7 +9,7 @@ import (
 )
 
 // PacketHeaderSize is the sum of the size of all struct members (excluding Payload)
-const PacketHeaderSize = 4 + 2 + 2 + 2 + 2 + 1 + 1 + 1 + 1 + 2
+const PacketHeaderSize = 4 + 2 + 2 + 2 + 2 + 1 + 1 + 1 + 1 + 1 + 1 + 2
 
 // NOTE: this packet header is insanely wasteful with memory atm.
 type Packet struct {
