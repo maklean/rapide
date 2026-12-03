@@ -23,7 +23,7 @@ type RetransmissionTimer struct {
 
 // NewRetransmissionTimer initalizes a new RetransmissionTimer.
 func NewRetransmissionTimer() (rt RetransmissionTimer) {
-	rt.RTO = 1000 // 1 second initial RTO
+	rt.RTO = InitRetransmissionTimeout
 	rt.init = true
 	return
 }
@@ -40,6 +40,6 @@ func (rt *RetransmissionTimer) DoMeasurement(rtt float64) {
 		rt.SRTT = (1-alpha)*rt.SRTT + alpha*rtt
 	}
 
-	rt.RTO = max(1000, rt.SRTT+max(float64(ConnectionTickInterval), k*rt.RTTVAR))
+	rt.RTO = max(MinRetransmissionTimeout, rt.SRTT+max(float64(ConnectionTickInterval), k*rt.RTTVAR))
 	rt.RTO = min(rt.RTO, MaxRetransmissionTimeout)
 }

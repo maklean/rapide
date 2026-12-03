@@ -25,6 +25,12 @@ const ConnectionReceiveQueueSize = 128
 // NOTE: 100ms is a recommended clock granularity for the retransmission timer (see RFC 6298 section 4)
 const ConnectionTickInterval = 100
 
+// InitRetransmissionTimeout is the initial retransmission timeout (in milliseconds)
+const InitRetransmissionTimeout = 1000
+
+// MinRetransmissionTimeout is the minimum retransmission timeout (in milliseconds)
+const MinRetransmissionTimeout = 200
+
 // MaxRetransmissionRetries is the maximum number of times we retransmit a packet before assuming the connection is dead
 const MaxRetransmissionRetries = 10
 
